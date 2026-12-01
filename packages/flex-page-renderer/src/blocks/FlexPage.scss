@@ -1,4 +1,4 @@
-@import 'pattern-library/core/pattern-library/headers';
+@import '@openstax/pattern-library/core/pattern-library/headers';
 
 .flex-structure-container {
   container-type: inline-size;
@@ -25,5 +25,5 @@
     }
   }
 
-  @import 'pattern-library/core/pattern-library/elements/typography';
+  @import '@openstax/pattern-library/core/pattern-library/elements/typography';
 }
