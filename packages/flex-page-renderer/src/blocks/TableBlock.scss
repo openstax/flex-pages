@@ -1,5 +1,9 @@
 @import '@openstax/pattern-library/core/pattern-library/headers';
 
+// Translucent so it shows on any section background: the pattern library's
+// default-hover is the same gray as the openstax.org page background.
+$row-shade: rgba(0, 0, 0, 0.05);
+
 .content-block-table {
   .table-filter {
     display: flex;
@@ -43,8 +47,34 @@
   td {
     padding: 0.75rem 1rem;
     text-align: left;
-    vertical-align: top;
+    vertical-align: baseline;
     border-bottom: 1px solid ui-color(form-border);
+  }
+
+  // Rich text brings paragraph margins that link cells don't have, which put
+  // the two on different lines. The host prefix outranks RichTextBlock.scss.
+  .flex-page.page & td .content-block-rich-text {
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // An image column's cell holds one bare <img>, often a full-size photo.
+  td .content-block-rich-text > img:only-child {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 16rem;
+    max-height: 12rem;
+  }
+
+  // An image's baseline is its bottom edge, which would drag the row's text down.
+  td:has(.content-block-rich-text > img:only-child) {
+    vertical-align: top;
   }
 
   thead th {
@@ -59,7 +89,7 @@
 
   // Default zebra shade; inline Row Colors (set per <tr>) override it.
   table.striped tbody tr:nth-child(even) {
-    background-color: ui-color(default-hover);
+    background-color: $row-shade;
   }
 
   .table-sort {
@@ -111,7 +141,7 @@
     cursor: pointer;
 
     &:hover {
-      background-color: ui-color(default-hover);
+      background-color: $row-shade;
     }
   }
 
